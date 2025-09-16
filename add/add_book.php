@@ -99,65 +99,93 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
     <meta charset="UTF-8">
     <title><?php echo $is_edit ? "修改書籍" : "新增書籍"; ?></title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-    <h1 align="center"><?php echo $is_edit ? "修改書籍資料" : "新增書籍"; ?></h1>
-    <form method="post" align="center">
-        <?php if (!$is_edit): //新增?>
-            <label>書籍 ID（不可重複）：<input type="number" name="book_id" required value="<?php echo htmlspecialchars($book_id); ?>"></label><br><br>
-        <?php else://修改?>
-            <input type="hidden" name="book_id" value="<?php echo $book_id; ?>">
-            <input type="hidden" name="is_edit" value="1">
-            <p>書籍 ID：<?php echo $book_id; ?></p>
-        <?php endif; ?>
+<body class="bg-light">
 
-        <label>書名：<input type="text" name="title" required value="<?php echo htmlspecialchars($title); ?>"></label><br><br>
+<div class="container mt-5">
+    <h2 class="text-center mb-4"><?php echo $is_edit ? "修改書籍資料" : "新增書籍"; ?></h2>
+    <!-- container + row justify-content-center 將表單置中 -->
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <form method="post">
+                <?php if (!$is_edit): ?>
+                    <div class="mb-3">
+                        <label class="form-label">書籍 ID（不可重複）</label>
+                        <input type="number" name="book_id" class="form-control" required value="<?php echo htmlspecialchars($book_id); ?>">
+                    </div>
+                <?php else: ?>
+                    <input type="hidden" name="book_id" value="<?php echo $book_id; ?>">
+                    <input type="hidden" name="is_edit" value="1">
+                    <p class="mb-3">書籍 ID：<?php echo $book_id; ?></p>
+                <?php endif; ?>
 
-        <label>出版日期：<input type="date" name="publish_date" required value="<?php echo htmlspecialchars($publish_date); ?>"></label><br><br>
+                <div class="mb-3">
+                    <label class="form-label">書名</label>
+                    <input type="text" name="title" class="form-control" required value="<?php echo htmlspecialchars($title); ?>">
+                </div>
 
-        <label>出版社：
-            <select name="publisher_id" required>
-                <option value="">請選擇</option>
-                <?php
-                    $result = $db_link->query("SELECT publisher_id, publisher_name FROM Publisher");
-                    while ($row = $result->fetch_assoc()) {
-                        $selected = ($publisher_id == $row['publisher_id']) ? 'selected' : '';
-                        echo "<option value='{$row['publisher_id']}' $selected>{$row['publisher_name']}</option>";
-                    }
-                ?>
-            </select>
-        </label><br><br>
+                <div class="mb-3">
+                    <label class="form-label">出版日期</label>
+                    <input type="date" name="publish_date" class="form-control" required value="<?php echo htmlspecialchars($publish_date); ?>">
+                </div>
 
-        <label>作者（可多選）：<br>
-            <select name="authors[]" multiple size="5">
-                <?php
-                    $result = $db_link->query("SELECT author_id, author_name FROM Author");
-                    while ($row = $result->fetch_assoc()) {
-                        $aid = $row['author_id'];
-                        $aname = $row['author_name'];
-                        $selected = in_array($aid, $selected_authors) ? 'selected' : '';
-                        echo "<option value='$aid' $selected>$aname</option>";
-                    }
-                ?>
-            </select>
-        </label><br><br>
+                <div class="mb-3">
+                    <label class="form-label">出版社</label>
+                    <select name="publisher_id" class="form-select" required>
+                        <option value="">請選擇</option>
+                        <?php
+                        $result = $db_link->query("SELECT publisher_id, publisher_name FROM Publisher");
+                        while ($row = $result->fetch_assoc()) {
+                            $selected = ($publisher_id == $row['publisher_id']) ? 'selected' : '';
+                            echo "<option value='{$row['publisher_id']}' $selected>{$row['publisher_name']}</option>";
+                        }
+                        ?>
+                    </select>
+                </div>
 
-        <label>分類（可多選）：<br>
-            <select name="categories[]" multiple size="5">
-                <?php
-                    $result = $db_link->query("SELECT category_id, category_name FROM Category");
-                    while ($row = $result->fetch_assoc()) {
-                        $cid = $row['category_id'];
-                        $cname = $row['category_name'];
-                        $selected = in_array($cid, $selected_categories) ? 'selected' : '';
-                        echo "<option value='$cid' $selected>$cname</option>";
-                    }
-                ?>
-            </select>
-        </label><br><br>
+                <div class="mb-3">
+                    <label class="form-label">作者（可多選）</label>
+                    <select name="authors[]" class="form-select" multiple size="5">
+                        <?php
+                        $result = $db_link->query("SELECT author_id, author_name FROM Author");
+                        while ($row = $result->fetch_assoc()) {
+                            $aid = $row['author_id'];
+                            $aname = $row['author_name'];
+                            $selected = in_array($aid, $selected_authors) ? 'selected' : '';
+                            echo "<option value='$aid' $selected>$aname</option>";
+                        }
+                        ?>
+                    </select>
+                </div>
 
-        <input type="submit" value="<?php echo $is_edit ? "更新書籍" : "新增書籍"; //true更新，false新增?>">
-    </form>
-    <p align="center"><a href="../index.php">← 回書籍列表</a></p>
+                <div class="mb-3">
+                    <label class="form-label">分類（可多選）</label>
+                    <select name="categories[]" class="form-select" multiple size="5">
+                        <?php
+                        $result = $db_link->query("SELECT category_id, category_name FROM Category");
+                        while ($row = $result->fetch_assoc()) {
+                            $cid = $row['category_id'];
+                            $cname = $row['category_name'];
+                            $selected = in_array($cid, $selected_categories) ? 'selected' : '';
+                            echo "<option value='$cid' $selected>$cname</option>";
+                        }
+                        ?>
+                    </select>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary">
+                        <?php echo $is_edit ? "更新書籍" : "新增書籍"; ?>
+                    </button>
+                    <a href="../index.php" class="btn btn-secondary ms-2">返回列表</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -63,150 +63,208 @@ Classify (book_id, category_id)  書籍與分類的 M:N 關聯表-->
 ?>
 
 <html>
-    <head>
-        <meta charset="UTF-8">
-        <title>圖書管理系統</title>
-    </head>
-    <body>
-        <h1 align="center">書籍清單</h1>
-        <!--搜尋-->
-        <form method="get" align="center">
-            書名搜尋：<input type="text" name="keyword" value="<?php echo isset($_GET['keyword']) ? htmlspecialchars($_GET['keyword']) : ''; ?>">
-            <!-- 保留排序狀態 -->
+<head>
+    <meta charset="UTF-8">
+    <title>圖書管理系統</title>
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <!-- 導覽列 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="index.php">圖書管理系統</a>
+            <div>
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.php">書籍清單</a></li>
+                    <li class="nav-item"><a class="nav-link" href="author_list.php">作者列表</a></li>
+                    <li class="nav-item"><a class="nav-link" href="publisher_list.php">出版社列表</a></li>
+                    <li class="nav-item"><a class="nav-link" href="category_list.php">分類列表</a></li>
+                </ul>
+            </div>
+            <div>
+                <?php if (isset($_SESSION['admin_id'])): ?>
+                    <a class="btn btn-outline-light btn-sm" href="add/add_book.php">新增書籍</a>
+                    <a class="btn btn-outline-light btn-sm" href="add/add_author.php">新增作者</a>
+                    <a class="btn btn-outline-light btn-sm" href="add/add_publisher.php">新增出版社</a>
+                    <a class="btn btn-outline-light btn-sm" href="add/add_category.php">新增分類</a>
+                    <a class="btn btn-danger btn-sm" href="admin_logout.php">登出</a>
+                <?php else: ?>
+                    <a class="btn btn-warning btn-sm" href="admin_login.php">管理員登入</a>
+                <?php endif; ?>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="text-center mb-4">書籍清單</h1>
+
+        <!-- 搜尋 -->
+        <form method="get" class="row g-2 mb-3 justify-content-center">
+            <div class="col-auto">
+                <input type="text" name="keyword" class="form-control" placeholder="輸入書名搜尋"
+                    value="<?php echo isset($_GET['keyword']) ? htmlspecialchars($_GET['keyword']) : ''; ?>">
+            </div>
             <input type="hidden" name="sort_by" value="<?php echo $sort_by; ?>">
             <input type="hidden" name="order" value="<?php echo $order; ?>">
-            <input type="submit" value="搜尋">
+            <div class="col-auto">
+                <button type="submit" class="btn btn-primary">搜尋</button>
+            </div>
         </form>
-         <!--  導覽列 -->
-        <div align="center">
-            <a href="index.php">書籍清單</a> | 
-            <a href="author_list.php">作者列表</a> | 
-            <a href="publisher_list.php">出版社列表</a>|
-            <a href="category_list.php">分類列表</a>
 
-            <?php 
-                //session_start(); 
-                if (isset($_SESSION['admin_id'])): ?>
-                    <br><br>
-                    <strong>管理功能：</strong>
-                    <a href="add/add_book.php">新增書籍</a> | 
-                    <a href="add/add_author.php">新增作者</a> | 
-                    <a href="add/add_publisher.php">新增出版社</a> | 
-                    <a href="add/add_category.php">新增分類</a> |
-                    <a href="admin_logout.php" style="color:red;">登出</a>
-                <?php else: ?>
-                    <br><br>
-                    <a href="admin_login.php">管理員登入</a>
-                <?php endif; 
-            ?>
-        </div>
-        <p align="center">目前資料筆數：<?php echo $total_records; ?></p>
+        <p class="text-center text-muted">目前資料筆數：<?php echo $total_records; ?></p>
 
-        <!-- 排序選單 -->
-        <form method="get" align="center">
-            排序依據：
-            <select name="sort_by">
-                <option value="book_id" <?php if ($sort_by == 'book_id') echo 'selected'; ?>>編號</option>
-                <option value="title" <?php if ($sort_by == 'title') echo 'selected'; ?>>書名</option>
-                <option value="publish_date" <?php if ($sort_by == 'publish_date') echo 'selected'; ?>>出版日期</option>
-            </select>
-            排序方式：
-            <select name="order">
-                <option value="ASC" <?php if ($order == 'ASC') echo 'selected'; ?>>升冪(A~Z)</option>
-                <option value="DESC" <?php if ($order == 'DESC') echo 'selected'; ?>>降冪(Z~A)</option>
-            </select>
-            <!-- 保留搜尋條件 -->
+        <!-- 排序 -->
+        <form method="get" class="row g-2 mb-4 justify-content-center">
+            <div class="col-auto">
+                <select name="sort_by" class="form-select">
+                    <option value="book_id" <?php if ($sort_by == 'book_id') echo 'selected'; ?>>編號</option>
+                    <option value="title" <?php if ($sort_by == 'title') echo 'selected'; ?>>書名</option>
+                    <option value="publish_date" <?php if ($sort_by == 'publish_date') echo 'selected'; ?>>出版日期</option>
+                </select>
+            </div>
+            <div class="col-auto">
+                <select name="order" class="form-select">
+                    <option value="ASC" <?php if ($order == 'ASC') echo 'selected'; ?>>升冪(A~Z)</option>
+                    <option value="DESC" <?php if ($order == 'DESC') echo 'selected'; ?>>降冪(Z~A)</option>
+                </select>
+            </div>
             <input type="hidden" name="keyword" value="<?php echo htmlspecialchars($keyword); ?>">
-            <input type="submit" value="排序">
+            <div class="col-auto">
+                <button type="submit" class="btn btn-secondary">排序</button>
+            </div>
         </form>
-        
+
         <!-- 資料表格 -->
-        <table border="1" align="center">
-            <tr>
-                <th>編號</th>
-                <th>書名</th>
-                <th>作者</th>
-                <th>出版日期</th>
-                <th>出版社</th>
-                <th>分類</th>
-                <?php if (isset($_SESSION['admin_id'])) echo "<th>操作</th>"; ?>
-            </tr>
-            <?php
-                while ($row = $result->fetch_assoc()) {
-                    $book_id = $row["book_id"];
-                    $title = $row["title"];
-                    $publish_date = $row["publish_date"];
-                    $publisher_name = $row["publisher_name"];
-                    $publisher_id = $row["publisher_id"];
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>編號</th>
+                        <th>書名</th>
+                        <th>作者</th>
+                        <th>出版日期</th>
+                        <th>出版社</th>
+                        <th>分類</th>
+                        <?php if (isset($_SESSION['admin_id'])) echo "<th>操作</th>"; ?>
+                    </tr>
+                </thead>
+                <tbody>
+                <?php while ($row = $result->fetch_assoc()): ?>
+                    <?php
+                        $book_id = $row["book_id"];
+                        $title = $row["title"];
+                        $publish_date = $row["publish_date"];
+                        $publisher_name = $row["publisher_name"];
+                        $publisher_id = $row["publisher_id"];
 
-                    // 查詢作者
-                    $author_sql = "SELECT a.author_id, a.author_name FROM Writes w 
-                                    JOIN Author a ON w.author_id = a.author_id 
-                                    WHERE w.book_id = $book_id";
-                    $author_result = $db_link->query($author_sql);
-                    $author_links = [];
-                    while ($author_row = $author_result->fetch_assoc()) {
-                        $aid = $author_row["author_id"];
-                        $aname = $author_row["author_name"];
-                        $author_links[] = "<a href='book/book_author.php?author_id=$aid'>$aname</a>";
-                    }
-                    $author_list = implode("<br>", $author_links);
+                        // 查詢作者
+                        $author_sql = "SELECT a.author_id, a.author_name FROM Writes w 
+                                        JOIN Author a ON w.author_id = a.author_id 
+                                        WHERE w.book_id = $book_id";
+                        $author_result = $db_link->query($author_sql);
+                        $author_links = [];
+                        while ($author_row = $author_result->fetch_assoc()) {
+                            $aid = $author_row["author_id"];
+                            $aname = $author_row["author_name"];
+                            $author_links[] = "<a href='book/book_author.php?author_id=$aid'>$aname</a>";
+                        }
+                        $author_list = implode("<br>", $author_links);
 
-                    // 查詢分類（一次拿 category_id 與 category_name）
-                    $category_sql = "
-                        SELECT c.category_id, c.category_name 
-                        FROM Classify cl 
-                        JOIN Category c ON cl.category_id = c.category_id 
-                        WHERE cl.book_id = $book_id";
-                    $category_result = $db_link->query($category_sql);
-
-                    $category_links = [];
-                    while ($category_row = $category_result->fetch_assoc()) {
-                        $cid = $category_row["category_id"];
-                        $cname = $category_row["category_name"];
-                        $category_links[] = "<a href='book/book_category.php?category_id=$cid'>$cname</a>";
-                    }
-                    $category_list = implode(", ", $category_links);
-
-
-                    // 顯示一列
-                    echo "<tr>";
-                    echo "<td>$book_id</td>";
-                    echo "<td>$title</td>";
-                    echo "<td>$author_list</td>";
-                    echo "<td>$publish_date</td>";
-                    echo "<td><a href='book/book_publisher.php?publisher_id=$publisher_id'>$publisher_name</a></td>";
-                    echo "<td>$category_list</td>";
-                    if (isset($_SESSION['admin_id'])) {
-                    echo "<td>
-                            <a href='add/add_book.php?book_id=$book_id'>修改</a> | 
-                            <a href='add/delete_book.php?book_id=$book_id' onclick=\"return confirm('確定要刪除這本書嗎？')\">刪除</a>
-                        </td>";
-                    }
-                    echo "</tr>";
-                }
-
-            ?>
-        </table>
-        <!-- 分頁導覽 -->
-        <div align="center">
-            <P>
-            <?php 
-            if ($page > 1) {//不是第一頁時，顯示上頁按鈕
-                echo "<a href='?page=".($page - 1)."&sort_by=$sort_by&order=$order&keyword=".urlencode($keyword)."'>← 上一頁</a>";
-            } else {
-                echo "<span style='visibility:hidden;'>← 上一頁</span>";
-            }
-
-            echo "第 $page 頁 / 共 $total_pages 頁";
-
-            if ($page < $total_pages) {//不是最後頁時，顯示下頁按鈕
-                echo "<a href='?page=".($page + 1)."&sort_by=$sort_by&order=$order&keyword=".urlencode($keyword)."'>下一頁 →</a>";
-            } else {
-                echo "<span style='visibility:hidden;'>下一頁 →</span>";
-            }
-            ?></P>
+                        // 查詢分類
+                        $category_sql = "
+                            SELECT c.category_id, c.category_name 
+                            FROM Classify cl 
+                            JOIN Category c ON cl.category_id = c.category_id 
+                            WHERE cl.book_id = $book_id";
+                        $category_result = $db_link->query($category_sql);
+                        $category_links = [];
+                        while ($category_row = $category_result->fetch_assoc()) {
+                            $cid = $category_row["category_id"];
+                            $cname = $category_row["category_name"];
+                            $category_links[] = "<a href='book/book_category.php?category_id=$cid'>$cname</a>";
+                        }
+                        $category_list = implode(", ", $category_links);
+                    ?>
+                    <tr>
+                        <td><?php echo $book_id; ?></td>
+                        <td><?php echo $title; ?></td>
+                        <td><?php echo $author_list; ?></td>
+                        <td><?php echo $publish_date; ?></td>
+                        <td><a href='book/book_publisher.php?publisher_id=<?php echo $publisher_id; ?>'><?php echo $publisher_name; ?></a></td>
+                        <td><?php echo $category_list; ?></td>
+                        <?php if (isset($_SESSION['admin_id'])): ?>
+                        <td>
+                            <a href="add/add_book.php?book_id=<?php echo $book_id; ?>" class="btn btn-sm btn-warning">修改</a>
+                            <a href="add/delete_book.php?book_id=<?php echo $book_id; ?>" class="btn btn-sm btn-danger" onclick="return confirm('確定要刪除這本書嗎？')">刪除</a>
+                        </td>
+                        <?php endif; ?>
+                    </tr>
+                <?php endwhile; ?>
+                </tbody>
+            </table>
         </div>
 
-    </body>
+        <!-- 分頁 -->
+        <nav>
+            <ul class="pagination justify-content-center">
+                <!-- 首頁 -->
+                <?php if ($page > 1): ?>
+                    <li class="page-item">
+                        <a class="page-link" href="?page=1&sort_by=<?php echo $sort_by; ?>&order=<?php echo $order; ?>&keyword=<?php echo urlencode($keyword); ?>">« 首頁</a>
+                    </li>
+                <?php else: ?>
+                    <li class="page-item disabled"><span class="page-link">« 首頁</span></li>
+                <?php endif; ?>
+
+                <!-- 上一頁 -->
+                <?php if ($page > 1): ?>
+                    <li class="page-item">
+                        <a class="page-link" href="?page=<?php echo ($page-1); ?>&sort_by=<?php echo $sort_by; ?>&order=<?php echo $order; ?>&keyword=<?php echo urlencode($keyword); ?>">← 上一頁</a>
+                    </li>
+                <?php else: ?>
+                    <li class="page-item disabled"><span class="page-link">← 上一頁</span></li>
+                <?php endif; ?>
+
+                <!-- 當前頁資訊 -->
+                <li class="page-item disabled">
+                    <span class="page-link">第 <?php echo $page; ?> 頁 / 共 <?php echo $total_pages; ?> 頁</span>
+                </li>
+
+                <!-- 下一頁 -->
+                <?php if ($page < $total_pages): ?>
+                    <li class="page-item">
+                        <a class="page-link" href="?page=<?php echo ($page+1); ?>&sort_by=<?php echo $sort_by; ?>&order=<?php echo $order; ?>&keyword=<?php echo urlencode($keyword); ?>">下一頁 →</a>
+                    </li>
+                <?php else: ?>
+                    <li class="page-item disabled"><span class="page-link">下一頁 →</span></li>
+                <?php endif; ?>
+
+                <!-- 末頁 -->
+                <?php if ($page < $total_pages): ?>
+                    <li class="page-item">
+                        <a class="page-link" href="?page=<?php echo $total_pages; ?>&sort_by=<?php echo $sort_by; ?>&order=<?php echo $order; ?>&keyword=<?php echo urlencode($keyword); ?>">末頁 »</a>
+                    </li>
+                <?php else: ?>
+                    <li class="page-item disabled"><span class="page-link">末頁 »</span></li>
+                <?php endif; ?>
+            </ul>
+        </nav>
+
+        <!-- 頁碼跳轉 -->
+        <div class="d-flex justify-content-center mt-3">
+            <form method="get" class="d-flex align-items-center">
+                <label class="me-2">跳至第</label>
+                <input type="number" name="page" min="1" max="<?php echo $total_pages; ?>" value="<?php echo $page; ?>" class="form-control me-2" style="width:100px;">
+                <label class="me-2">頁</label>
+                <input type="hidden" name="sort_by" value="<?php echo $sort_by; ?>">
+                <input type="hidden" name="order" value="<?php echo $order; ?>">
+                <input type="hidden" name="keyword" value="<?php echo htmlspecialchars($keyword); ?>">
+                <button type="submit" class="btn btn-primary">跳轉</button>
+            </form>
+        </div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
 </html>
