@@ -90,30 +90,55 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 ?>
 
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
     <title><?php echo $isEdit ? '修改分類' : '新增分類'; ?></title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-    <h2 align="center"><?php echo $isEdit ? '修改分類' : '新增書籍分類'; ?></h2>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4"><?php echo $isEdit ? '修改分類資料' : '新增書籍分類'; ?></h2>
 
     <?php if (!empty($error)): ?>
-        <p style="color:red;" align="center"><?php echo htmlspecialchars($error); ?></p>
+        <div class="alert alert-danger text-center"><?php echo htmlspecialchars($error); ?></div>
     <?php endif; ?>
 
-    <form method="post" action="add_category.php<?php echo $isEdit ? '?id=' . $category_id : ''; ?>" align="center">
-        <label>分類代號：</label>
-        <input type="text" name="category_id" value="<?php echo htmlspecialchars($category_id); ?>" required><br><br>
-        <label>分類名稱：</label>
-        <input type="text" name="category_name" value="<?php echo htmlspecialchars($category_name); ?>" required><br><br>
-        <?php if ($isEdit): ?>
-            <input type="hidden" name="original_id" value="<?php echo htmlspecialchars($category_id); ?>">
-        <?php endif; ?>
-        <input type="submit" value="<?php echo $isEdit ? '更新' : '新增'; ?>">
-    </form>
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <form method="post" action="add_category.php<?php echo $isEdit ? '?id=' . $category_id : ''; ?>">
+                <div class="mb-3">
+                    <label class="form-label">分類代號</label>
+                    <input type="text" name="category_id" class="form-control" 
+                        value="<?php echo htmlspecialchars($category_id); ?>" required>
+                </div>
 
-    <p align="center"><a href="../category_list.php">← 返回分類列表</a></p>
+                <div class="mb-3">
+                    <label class="form-label">分類名稱</label>
+                    <input type="text" name="category_name" class="form-control" 
+                        value="<?php echo htmlspecialchars($category_name); ?>" required>
+                </div>
+
+                <?php if ($isEdit): ?>
+                    <input type="hidden" name="original_id" value="<?php echo htmlspecialchars($category_id); ?>">
+                <?php endif; ?>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary">
+                        <?php echo $isEdit ? '更新分類' : '新增分類'; ?>
+                    </button>
+                    <a href="../category_list.php" class="btn btn-secondary ms-2">返回列表</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+

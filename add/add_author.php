@@ -81,40 +81,58 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
     <title><?php echo $is_edit ? "修改作者" : "新增作者"; ?></title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
 </head>
-<body>
-    <h1 align="center"><?php echo $is_edit ? "修改作者資料" : "新增作者"; ?></h1>
+<body class="bg-light">
+<div class="container mt-5">
+    <h2 class="text-center mb-4"><?php echo $is_edit ? "修改作者資料" : "新增作者"; ?></h2>
 
     <?php if (!empty($error)): ?>
-        <p style="color:red;" align="center"><?php echo htmlspecialchars($error); ?></p>
+        <div class="alert alert-danger text-center"><?php echo htmlspecialchars($error); ?></div>
     <?php endif; ?>
 
-    <form method="post" align="center">
-        <label>作者編號：<input type="number" name="author_id" required value="<?php echo htmlspecialchars($author_id); ?>" <?php echo $is_edit ? 'readonly' : ''; ?>></label><br><br>
+    <form method="post" class="mx-auto" style="max-width:500px;">
+        <div class="mb-3">
+            <label class="form-label">作者編號</label>
+            <input type="number" id="author_id" name="author_id" class="form-control" required value="<?php echo htmlspecialchars($author_id); ?>" <?php echo $is_edit ? 'readonly' : ''; ?>>
+            <div id="author_id_feedback" class="form-text text-danger"></div>
+        </div>
 
-        <label>作者名稱：<input type="text" name="author_name" required value="<?php echo htmlspecialchars($author_name); ?>"></label><br><br>
+        <div class="mb-3">
+            <label class="form-label">作者名稱</label>
+            <input type="text" name="author_name" class="form-control" required value="<?php echo htmlspecialchars($author_name); ?>">
+        </div>
 
-        <label>性別：
-            <select name="sex" required>
+        <div class="mb-3">
+            <label class="form-label">性別</label>
+            <select name="sex" class="form-select" required>
                 <option value="">請選擇</option>
                 <option value="M" <?php if ($sex === "M") echo "selected"; ?>>男</option>
                 <option value="F" <?php if ($sex === "F") echo "selected"; ?>>女</option>
                 <option value="O" <?php if ($sex === "O") echo "selected"; ?>>其他</option>
             </select>
-        </label><br><br>
+        </div>
 
-        <label>生日：<input type="date" name="birthdate" value="<?php echo htmlspecialchars($birthdate); ?>"></label><br><br>
+        <div class="mb-3">
+            <label class="form-label">生日</label>
+            <input type="date" name="birthdate" class="form-control" value="<?php echo htmlspecialchars($birthdate); ?>">
+        </div>
 
-        <label>Email：<input type="email" name="mail" value="<?php echo htmlspecialchars($mail); ?>"></label><br><br>
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="mail" class="form-control" value="<?php echo htmlspecialchars($mail); ?>">
+        </div>
 
-        <label>簽約出版社：
-            <select name="publisher_id" required>
+        <div class="mb-3">
+            <label class="form-label">簽約出版社</label>
+            <select name="publisher_id" class="form-select" required>
                 <option value="">請選擇</option>
                 <?php
                     $result = $db_link->query("SELECT publisher_id, publisher_name FROM Publisher");
@@ -124,15 +142,36 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     }
                 ?>
             </select>
-        </label><br><br>
+        </div>
 
         <?php if ($is_edit): ?>
             <input type="hidden" name="author_id" value="<?php echo $author_id; ?>">
         <?php endif; ?>
 
-        <input type="submit" value="<?php echo $is_edit ? "更新作者" : "新增作者"; ?>">
+        <button type="submit" class="btn btn-primary w-100"><?php echo $is_edit ? "更新作者" : "新增作者"; ?></button>
     </form>
 
-    <p align="center"><a href="../author_list.php">← 返回作者列表</a></p>
+    <p class="text-center mt-3"><a href="../author_list.php">← 返回作者列表</a></p>
+</div>
+
+<script>
+$(document).ready(function() {
+    $('#author_id').on('input', function() {
+        var author_id = $(this).val();
+        if(author_id === '' || <?php echo $is_edit ? 'true' : 'false'; ?>) {
+            $('#author_id_feedback').text('');
+            return;
+        }
+
+        $.get('check_author_id.php', { author_id: author_id }, function(data) {
+            if(data === 'taken') {
+                $('#author_id_feedback').text('此作者 ID 已存在，請使用其他 ID');
+            } else {
+                $('#author_id_feedback').text('');
+            }
+        });
+    });
+});
+</script>
 </body>
 </html>
