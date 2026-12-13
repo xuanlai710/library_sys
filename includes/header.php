@@ -41,6 +41,7 @@ $nav_items = [
                 <a class="btn btn-outline-light btn-sm" href="add/add_author.php">新增作者</a>
                 <a class="btn btn-outline-light btn-sm" href="add/add_publisher.php">新增出版社</a>
                 <a class="btn btn-outline-light btn-sm" href="add/add_category.php">新增分類</a>
+                <a class="btn btn-outline-warning btn-sm" href="change_password.php">修改密碼</a>
                 <a class="btn btn-danger btn-sm" href="admin_logout.php">登出</a>
             <?php else: ?>
                 <a class="btn btn-warning btn-sm" href="admin_login.php">管理員登入</a>
