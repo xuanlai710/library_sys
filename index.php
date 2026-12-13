@@ -48,7 +48,14 @@ Classify (book_id, category_id)  書籍與分類的 M:N 關聯表-->
         b.title,
         b.publish_date,
         p.publisher_name,
-        b.publisher_id
+        b.publisher_id,
+        -- 作者與分類用子查詢一次取回，格式為「編號:名稱」，多筆以換行分隔
+        (SELECT GROUP_CONCAT(CONCAT(a.author_id, ':', a.author_name) ORDER BY a.author_id SEPARATOR '\n')
+            FROM Writes w JOIN Author a ON w.author_id = a.author_id
+            WHERE w.book_id = b.book_id) AS authors,
+        (SELECT GROUP_CONCAT(CONCAT(c.category_id, ':', c.category_name) ORDER BY c.category_id SEPARATOR '\n')
+            FROM Classify cl JOIN Category c ON cl.category_id = c.category_id
+            WHERE cl.book_id = b.book_id) AS categories
     FROM Book b
     JOIN Publisher p ON b.publisher_id = p.publisher_id
     $search_condition
@@ -128,31 +135,19 @@ Classify (book_id, category_id)  書籍與分類的 M:N 關聯表-->
                         $publisher_name = $row["publisher_name"];
                         $publisher_id = $row["publisher_id"];
 
-                        // 查詢作者
-                        $author_sql = "SELECT a.author_id, a.author_name FROM Writes w 
-                                        JOIN Author a ON w.author_id = a.author_id 
-                                        WHERE w.book_id = $book_id";
-                        $author_result = $db_link->query($author_sql);
+                        // 作者（主查詢已取回，拆成連結）
                         $author_links = [];
-                        while ($author_row = $author_result->fetch_assoc()) {
-                            $aid = $author_row["author_id"];
-                            $aname = htmlspecialchars($author_row["author_name"]);
-                            $author_links[] = "<a href='book/book_author.php?author_id=$aid'>$aname</a>";
+                        foreach (array_filter(explode("\n", $row["authors"])) as $pair) {
+                            list($aid, $aname) = explode(':', $pair, 2);
+                            $author_links[] = "<a href='book/book_author.php?author_id=$aid'>" . htmlspecialchars($aname) . "</a>";
                         }
                         $author_list = implode("<br>", $author_links);
 
-                        // 查詢分類
-                        $category_sql = "
-                            SELECT c.category_id, c.category_name 
-                            FROM Classify cl 
-                            JOIN Category c ON cl.category_id = c.category_id 
-                            WHERE cl.book_id = $book_id";
-                        $category_result = $db_link->query($category_sql);
+                        // 分類（主查詢已取回，拆成連結）
                         $category_links = [];
-                        while ($category_row = $category_result->fetch_assoc()) {
-                            $cid = $category_row["category_id"];
-                            $cname = htmlspecialchars($category_row["category_name"]);
-                            $category_links[] = "<a href='book/book_category.php?category_id=$cid'>$cname</a>";
+                        foreach (array_filter(explode("\n", $row["categories"])) as $pair) {
+                            list($cid, $cname) = explode(':', $pair, 2);
+                            $category_links[] = "<a href='book/book_category.php?category_id=$cid'>" . htmlspecialchars($cname) . "</a>";
                         }
                         $category_list = implode(", ", $category_links);
                     ?>

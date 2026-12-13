@@ -30,7 +30,11 @@ $total_pages = ceil($total_records / $records_per_page);
 
 // 主查詢
 $sql = "
-    SELECT b.book_id, b.title, b.publish_date
+    SELECT b.book_id, b.title, b.publish_date,
+        -- 作者用子查詢一次取回，格式為「編號:名稱」，多筆以換行分隔
+        (SELECT GROUP_CONCAT(CONCAT(a.author_id, ':', a.author_name) ORDER BY a.author_id SEPARATOR '\n')
+            FROM Writes w JOIN Author a ON w.author_id = a.author_id
+            WHERE w.book_id = b.book_id) AS authors
     FROM Book b
     WHERE b.publisher_id = $publisher_id
     $where_keyword
@@ -74,15 +78,11 @@ include("../includes/header.php");
                         $title = $row['title'];
                         $publish_date = $row['publish_date'];
 
-                        // 查作者
-                        $author_sql = "SELECT a.author_name, a.author_id 
-                                       FROM Writes w 
-                                       JOIN Author a ON w.author_id = a.author_id 
-                                       WHERE w.book_id = $book_id";
-                        $author_result = $db_link->query($author_sql);
+                        // 作者（主查詢已取回，拆成連結）
                         $author_links = [];
-                        while($a = $author_result->fetch_assoc()) {
-                            $author_links[] = "<a href='book_author.php?author_id={$a['author_id']}'>" . htmlspecialchars($a['author_name']) . "</a>";
+                        foreach (array_filter(explode("\n", $row['authors'])) as $pair) {
+                            list($aid, $aname) = explode(':', $pair, 2);
+                            $author_links[] = "<a href='book_author.php?author_id=$aid'>" . htmlspecialchars($aname) . "</a>";
                         }
                     ?>
                         <tr>
