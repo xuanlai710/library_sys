@@ -21,11 +21,12 @@ $nav_items = [
     <!-- Bootstrap 5 CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body class="bg-light">
+<!-- d-flex flex-column min-vh-100：讓頁尾在內容較少時也貼齊視窗底部 -->
+<body class="bg-light d-flex flex-column min-vh-100">
 <?php if ($active_nav !== null): ?>
 
-<!-- 導覽列 -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+<!-- 導覽列（sticky-top：往下捲動時固定在畫面上方） -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 sticky-top shadow-sm">
     <div class="container">
         <a class="navbar-brand" href="index.php">圖書管理系統</a>
         <div>
