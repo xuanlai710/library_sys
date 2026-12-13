@@ -1,18 +1,20 @@
-<!--使用者登入後會顯示所有書籍，資料庫中書名、書籍作者、出版日、出版社、標籤是Author、Publisher、Category中的id，因此顯示時要先連結這三個table，
-再根據id查出name作顯示
-
-Book (book_id, title, publish_date, publisher_id)
-
-Author (author_id, author_name, sex, birthdate, mail, publisher_id)
-
-Publisher (publisher_id, publisher_name, tel, mail, addr)
-
-Writes (author_id, book_id)  M:N 關聯表
-
-Category (category_id, category_name) 
-
-Classify (book_id, category_id)  書籍與分類的 M:N 關聯表-->
 <?php
+    /*
+    使用者登入後會顯示所有書籍，資料庫中書名、書籍作者、出版日、出版社、標籤是Author、Publisher、Category中的id，因此顯示時要先連結這三個table，
+    再根據id查出name作顯示
+
+    Book (book_id, title, publish_date, publisher_id)
+
+    Author (author_id, author_name, sex, birthdate, mail, publisher_id)
+
+    Publisher (publisher_id, publisher_name, tel, mail, addr)
+
+    Writes (author_id, book_id)  M:N 關聯表
+
+    Category (category_id, category_name)
+
+    Classify (book_id, category_id)  書籍與分類的 M:N 關聯表
+    */
     session_start();
     include("connmysql.php");
     include("csrf.php");
