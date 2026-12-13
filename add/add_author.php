@@ -8,6 +8,19 @@ if (!isset($_SESSION['admin_id'])) {
 include("../connmysql.php");
 include("../csrf.php");
 
+// 即時檢查作者編號是否重複（供下方 jQuery 呼叫），回傳 taken 或 available
+if (isset($_GET['check_id'])) {
+    $check_id = intval($_GET['check_id']);
+    $stmt = $db_link->prepare("SELECT COUNT(*) FROM Author WHERE author_id = ?");
+    $stmt->bind_param("i", $check_id);
+    $stmt->execute();
+    $stmt->bind_result($count);
+    $stmt->fetch();
+    $stmt->close();
+    echo $count > 0 ? 'taken' : 'available';
+    exit();
+}
+
 $is_edit = false;
 $author_id = '';
 $author_name = '';
@@ -161,7 +174,7 @@ $(document).ready(function() {
             return;
         }
 
-        $.get('check_author_id.php', { author_id: author_id }, function(data) {
+        $.get('add_author.php', { check_id: author_id }, function(data) {
             if(data === 'taken') {
                 $('#author_id_feedback').text('此作者 ID 已存在，請使用其他 ID');
             } else {

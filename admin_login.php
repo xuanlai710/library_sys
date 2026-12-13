@@ -19,6 +19,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         if ($row = $result->fetch_assoc()) {
             if (password_verify($password, $row['password'])) {
+                // 防止 session fixation：登入成功後換一組新的 session ID，
+                // 並清除登入前的 CSRF token，讓登入後重新產生
+                session_regenerate_id(true);
+                unset($_SESSION['csrf_token']);
                 $_SESSION['admin_id'] = $row['admin_id'];
                 $_SESSION['admin_username'] = $row['username'];
                 header("Location: index.php");
