@@ -14,7 +14,7 @@ if (!in_array($sort_by, $allowed_sort)) $sort_by = 'category_id';
 if (!in_array($order, $allowed_order)) $order = 'ASC';
 
 // 搜尋關鍵字
-$keyword = isset($_GET['keyword']) ? trim($_GET['keyword']) : '';
+$keyword = trim((string)filter_input(INPUT_GET, 'keyword'));
 $search_sql = '';
 if ($keyword !== '') {
     $safe_keyword = $db_link->real_escape_string($keyword);

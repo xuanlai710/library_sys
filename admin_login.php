@@ -5,8 +5,9 @@ include("connmysql.php");
 $error = '';
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $username = trim($_POST['username']);
-    $password = $_POST['password'];
+    // filter_input：欄位不存在或被竄改成陣列時回傳 null/false，轉成字串後就是空字串，不會出現 PHP 警告
+    $username = trim((string)filter_input(INPUT_POST, 'username'));
+    $password = (string)filter_input(INPUT_POST, 'password');
 
     if ($username === '' || $password === '') {
         $error = '請輸入帳號與密碼';

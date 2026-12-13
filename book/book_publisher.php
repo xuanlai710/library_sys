@@ -9,7 +9,7 @@ $pub_result = $db_link->query($pub_sql);
 $publisher_name = ($pub_result && $pub_result->num_rows > 0) ? $pub_result->fetch_assoc()['publisher_name'] : "未知出版社";
 
 // 搜尋書名
-$keyword = isset($_GET['keyword']) ? trim($_GET['keyword']) : '';
+$keyword = trim((string)filter_input(INPUT_GET, 'keyword'));
 $where_keyword = $keyword ? " AND b.title LIKE '%" . $db_link->real_escape_string($keyword) . "%'" : '';
 
 // 分頁設定

@@ -47,11 +47,24 @@ if (isset($_GET['author_id'])) {
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     csrf_verify();
     $author_id = isset($_POST['author_id']) ? intval($_POST['author_id']) : 0;
-    $author_name = trim($_POST['author_name']);
-    $sex = $_POST['sex'];
-    $birthdate = $_POST['birthdate'];
-    $mail = trim($_POST['mail']);
-    $publisher_id = intval($_POST['publisher_id']);
+    // filter_input：欄位不存在或被竄改成陣列時回傳 null/false，轉成字串後就是空字串，不會出現 PHP 警告
+    $author_name = trim((string)filter_input(INPUT_POST, 'author_name'));
+    $sex = (string)filter_input(INPUT_POST, 'sex');
+    $birthdate = trim((string)filter_input(INPUT_POST, 'birthdate'));
+    $mail = trim((string)filter_input(INPUT_POST, 'mail'));
+    $publisher_id = intval(filter_input(INPUT_POST, 'publisher_id'));
+
+    // 生日必須是真實存在的日期（資料庫欄位不可為空，非嚴格模式下錯誤日期會被存成 0000-00-00）
+    $date = DateTime::createFromFormat('Y-m-d', $birthdate);
+    $birthdate_ok = $date && $date->format('Y-m-d') === $birthdate;
+
+    // 確認簽約出版社存在
+    $stmt = $db_link->prepare("SELECT COUNT(*) FROM Publisher WHERE publisher_id = ?");
+    $stmt->bind_param("i", $publisher_id);
+    $stmt->execute();
+    $stmt->bind_result($publisher_exists);
+    $stmt->fetch();
+    $stmt->close();
 
     if ($author_id <= 0) {
         $error = "作者編號為必填且須大於0";
@@ -59,7 +72,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $error = "作者名稱為必填";
     } elseif (!in_array($sex, ['M', 'F', 'O'], true)) {
         $error = "請選擇性別";
-    } elseif ($publisher_id <= 0) {
+    } elseif (!$birthdate_ok) {
+        $error = "請輸入正確的生日";
+    } elseif ($mail !== '' && !filter_var($mail, FILTER_VALIDATE_EMAIL)) {
+        $error = "Email 格式不正確";
+    } elseif (!$publisher_exists) {
         $error = "請選擇簽約出版社";
     } else {
         if ($is_edit) {
@@ -132,7 +149,7 @@ include("../includes/header.php");
 
         <div class="mb-3">
             <label class="form-label">生日</label>
-            <input type="date" name="birthdate" class="form-control" value="<?php echo htmlspecialchars($birthdate); ?>">
+            <input type="date" name="birthdate" class="form-control" required value="<?php echo htmlspecialchars($birthdate); ?>">
         </div>
 
         <div class="mb-3">

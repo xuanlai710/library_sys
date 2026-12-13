@@ -15,7 +15,7 @@ $name_result = $db_link->query($author_name_sql);
 $author_name = ($name_result && $name_result->num_rows > 0) ? $name_result->fetch_assoc()['author_name'] : "未知作者";
 
 // 搜尋關鍵字
-$keyword = isset($_GET['keyword']) ? trim($_GET['keyword']) : '';
+$keyword = trim((string)filter_input(INPUT_GET, 'keyword'));
 $where_keyword = $keyword ? " AND b.title LIKE '%" . $db_link->real_escape_string($keyword) . "%'" : '';
 
 // 分頁參數

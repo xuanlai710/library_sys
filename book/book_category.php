@@ -15,7 +15,7 @@ $category_result = $db_link->query($category_sql);
 $category_name = ($category_result && $category_result->num_rows > 0) ? $category_result->fetch_assoc()['category_name'] : "未知分類";
 
 // 搜尋書名
-$keyword = isset($_GET['keyword']) ? trim($_GET['keyword']) : '';
+$keyword = trim((string)filter_input(INPUT_GET, 'keyword'));
 $where_keyword = $keyword ? " AND b.title LIKE '%" . $db_link->real_escape_string($keyword) . "%'" : '';
 
 // 分頁參數

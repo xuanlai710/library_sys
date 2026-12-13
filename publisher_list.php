@@ -14,7 +14,7 @@ if (!in_array($sort_by, $allowed_sort)) $sort_by = 'publisher_id';
 if (!in_array($order, $allowed_order)) $order = 'ASC';
 
 // 搜尋參數
-$search = isset($_GET['search']) ? trim($_GET['search']) : '';
+$search = trim((string)filter_input(INPUT_GET, 'search'));
 $search_sql = '';
 if ($search !== '') {
     $safe_search = $db_link->real_escape_string($search);
