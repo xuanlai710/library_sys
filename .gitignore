@@ -1,2 +1,5 @@
 # 含資料庫密碼的設定檔，不進 Git（範本為 config.example.php）
 config.php
+
+# 個人筆記與學習網頁，只留在本機
+private/
