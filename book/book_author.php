@@ -43,16 +43,10 @@ $sql = "
 $result = $db_link->query($sql);
 ?>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title><?php echo htmlspecialchars($author_name); ?> 的著作</title>
-    <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
-
+<?php
+$page_title = $author_name . " 的著作";
+include("../includes/header.php");
+?>
 <div class="container mt-4">
     <h1 class="text-center mb-3"><?php echo htmlspecialchars($author_name); ?> 的著作</h1>
     <div class="text-center mb-3">
@@ -114,6 +108,4 @@ $result = $db_link->query($sql);
     </nav>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<?php include("../includes/footer.php"); ?>

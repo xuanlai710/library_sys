@@ -79,16 +79,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 ?>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title><?php echo $is_edit ? "修改出版社" : "新增出版社"; ?></title>
-    <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
-
+<?php
+$page_title = $is_edit ? "修改出版社" : "新增出版社";
+include("../includes/header.php");
+?>
 <div class="container mt-5">
     <h2 class="text-center mb-4"><?php echo $is_edit ? "修改出版社資料" : "新增出版社"; ?></h2>
 
@@ -142,8 +136,5 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     </div>
 </div>
 
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<?php include("../includes/footer.php"); ?>
 

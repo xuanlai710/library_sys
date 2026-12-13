@@ -82,16 +82,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 ?>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title><?php echo $isEdit ? '修改分類' : '新增分類'; ?></title>
-    <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
-
+<?php
+$page_title = $isEdit ? "修改分類" : "新增分類";
+include("../includes/header.php");
+?>
 <div class="container mt-5">
     <h2 class="text-center mb-4"><?php echo $isEdit ? '修改分類資料' : '新增書籍分類'; ?></h2>
 
@@ -127,8 +121,5 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     </div>
 </div>
 
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<?php include("../includes/footer.php"); ?>
 

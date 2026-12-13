@@ -40,14 +40,10 @@ $sql = "
 $result = $db_link->query($sql);
 ?>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title><?php echo htmlspecialchars($publisher_name); ?> 的出版書籍</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
+<?php
+$page_title = $publisher_name . " 的出版書籍";
+include("../includes/header.php");
+?>
 <div class="container mt-4">
     <h1 class="text-center mb-3"><?php echo htmlspecialchars($publisher_name); ?> 的出版書籍</h1>
     <div class="text-center mb-3">
@@ -120,6 +116,4 @@ $result = $db_link->query($sql);
         </ul>
     </nav>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<?php include("../includes/footer.php"); ?>

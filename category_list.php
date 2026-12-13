@@ -2,6 +2,7 @@
 session_start();
 include("connmysql.php");
 include("csrf.php");
+include("includes/pagination.php");
 
 // 取得排序依據與方式（預設用 category_id 升冪）
 $sort_by = isset($_GET['sort_by']) ? $_GET['sort_by'] : 'category_id';
@@ -37,39 +38,7 @@ $total_records = $total_row['total'];
 $total_pages = ceil($total_records / $records_per_page);
 ?>
 
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>分類列表</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
-
-<!-- 導覽列 -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-    <div class="container">
-        <a class="navbar-brand" href="index.php">圖書管理系統</a>
-        <div>
-            <ul class="navbar-nav">
-                <li class="nav-item"><a class="nav-link" href="index.php">書籍清單</a></li>
-                <li class="nav-item"><a class="nav-link" href="author_list.php">作者列表</a></li>
-                <li class="nav-item"><a class="nav-link" href="publisher_list.php">出版社列表</a></li>
-                <li class="nav-item"><a class="nav-link active" href="category_list.php">分類列表</a></li>
-            </ul>
-        </div>
-        <div>
-            <?php if (isset($_SESSION['admin_id'])): ?>
-                <a class="btn btn-outline-light btn-sm" href="add/add_book.php">新增書籍</a>
-                <a class="btn btn-outline-light btn-sm" href="add/add_author.php">新增作者</a>
-                <a class="btn btn-outline-light btn-sm" href="add/add_publisher.php">新增出版社</a>
-                <a class="btn btn-outline-light btn-sm" href="add/add_category.php">新增分類</a>
-                <a class="btn btn-danger btn-sm" href="admin_logout.php">登出</a>
-            <?php else: ?>
-                <a class="btn btn-warning btn-sm" href="admin_login.php">管理員登入</a>
-            <?php endif; ?>
-        </div>
-    </div>
-</nav>
+<?php $page_title = "分類列表"; $active_nav = "category"; include("includes/header.php"); ?>
 
 <div class="container">
     <h1 class="text-center mb-4">分類列表</h1>
@@ -139,31 +108,7 @@ $total_pages = ceil($total_records / $records_per_page);
         </table>
     </div>
 
-    <!-- 分頁 -->
-    <nav>
-        <ul class="pagination justify-content-center">
-            <?php if($page>1): ?>
-                <li class="page-item"><a class="page-link" href="?page=1&sort_by=<?= $sort_by ?>&order=<?= $order ?>&keyword=<?= urlencode($keyword) ?>">« 首頁</a></li>
-                <li class="page-item"><a class="page-link" href="?page=<?= $page-1 ?>&sort_by=<?= $sort_by ?>&order=<?= $order ?>&keyword=<?= urlencode($keyword) ?>">← 上一頁</a></li>
-            <?php else: ?>
-                <li class="page-item disabled"><span class="page-link">« 首頁</span></li>
-                <li class="page-item disabled"><span class="page-link">← 上一頁</span></li>
-            <?php endif; ?>
-
-            <li class="page-item disabled"><span class="page-link">第 <?= $page ?> 頁 / 共 <?= $total_pages ?> 頁</span></li>
-
-            <?php if($page<$total_pages): ?>
-                <li class="page-item"><a class="page-link" href="?page=<?= $page+1 ?>&sort_by=<?= $sort_by ?>&order=<?= $order ?>&keyword=<?= urlencode($keyword) ?>">下一頁 →</a></li>
-                <li class="page-item"><a class="page-link" href="?page=<?= $total_pages ?>&sort_by=<?= $sort_by ?>&order=<?= $order ?>&keyword=<?= urlencode($keyword) ?>">末頁 »</a></li>
-            <?php else: ?>
-                <li class="page-item disabled"><span class="page-link">下一頁 →</span></li>
-                <li class="page-item disabled"><span class="page-link">末頁 »</span></li>
-            <?php endif; ?>
-        </ul>
-    </nav>
-
+    <?php render_pagination($page, $total_pages, ['sort_by' => $sort_by, 'order' => $order, 'keyword' => $keyword]); ?>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<?php include("includes/footer.php"); ?>
