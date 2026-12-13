@@ -6,6 +6,7 @@ if (!isset($_SESSION['admin_id'])) {
 }
 
 include("../connmysql.php");
+include("../csrf.php");
 
 $is_edit = false;
 $publisher_id = '';
@@ -31,6 +32,7 @@ if (isset($_GET['publisher_id'])) {
 
 // 表單送出處理
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    csrf_verify();
     $publisher_id = isset($_POST['publisher_id']) ? intval($_POST['publisher_id']) : 0;
     $publisher_name = trim($_POST['publisher_name']);
     $address = trim($_POST['address']);
@@ -97,6 +99,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <div class="row justify-content-center">
         <div class="col-md-6">
             <form method="post">
+                <?= csrf_field() ?>
                 <div class="mb-3">
                     <label class="form-label">出版社編號</label>
                     <input type="number" name="publisher_id" class="form-control" required 

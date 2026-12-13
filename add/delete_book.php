@@ -1,14 +1,16 @@
 <?php
 session_start();
 if (!isset($_SESSION['admin_id'])) {
-    header("Location: admin_login.php");
+    header("Location: ../admin_login.php");
     exit();
 }
 
 include("../connmysql.php");
+include("../csrf.php");
+csrf_verify();
 
-if (isset($_GET['book_id'])) {
-    $book_id = intval($_GET['book_id']);
+if (isset($_POST['book_id'])) {
+    $book_id = intval($_POST['book_id']);
 
     // 先刪除相關的資料
     $db_link->query("DELETE FROM Writes WHERE book_id = $book_id");

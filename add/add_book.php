@@ -6,6 +6,7 @@ if (!isset($_SESSION['admin_id'])) {
 }
 
 include("../connmysql.php");
+include("../csrf.php");
 
 $is_edit = false;//預設是新增
 $book_id = '';
@@ -38,6 +39,7 @@ if (isset($_GET['book_id'])) {
 }
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    csrf_verify();
     $title = trim($_POST['title']);
     $publish_date = $_POST['publish_date'];
     $publisher_id = intval($_POST['publisher_id']);
@@ -110,6 +112,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <div class="row justify-content-center">
         <div class="col-md-8">
             <form method="post">
+                <?= csrf_field() ?>
                 <?php if (!$is_edit): ?>
                     <div class="mb-3">
                         <label class="form-label">書籍 ID（不可重複）</label>

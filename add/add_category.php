@@ -6,6 +6,7 @@ if (!isset($_SESSION['admin_id'])) {
 }
 
 include("../connmysql.php");
+include("../csrf.php");
 
 $error = "";
 $category_id = "";
@@ -29,6 +30,7 @@ if (isset($_GET['id'])) {
 
 // 若為表單提交
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    csrf_verify();
     $category_id = trim($_POST["category_id"]);
     $category_name = trim($_POST["category_name"]);
     $original_id = isset($_POST['original_id']) ? intval($_POST['original_id']) : null;
@@ -110,6 +112,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <div class="row justify-content-center">
         <div class="col-md-6">
             <form method="post" action="add_category.php<?php echo $isEdit ? '?id=' . $category_id : ''; ?>">
+                <?= csrf_field() ?>
                 <div class="mb-3">
                     <label class="form-label">分類代號</label>
                     <input type="text" name="category_id" class="form-control" 

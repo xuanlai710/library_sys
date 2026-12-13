@@ -6,12 +6,13 @@ if (!isset($_SESSION['admin_id'])) {
 }
 
 include("../connmysql.php");
+include("../csrf.php");
+csrf_verify();
 
 
-if (isset($_GET['publisher_id'])) {
-    $publisher_id = intval($_GET['publisher_id']);
+if (isset($_POST['publisher_id'])) {
+    $publisher_id = intval($_POST['publisher_id']);
 
-    echo $publisher_id;
     // 先檢查是否有書籍使用此出版社
     $check = $db_link->query("SELECT COUNT(*) AS count FROM Book WHERE publisher_id = $publisher_id");
     $row = $check->fetch_assoc();

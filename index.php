@@ -15,6 +15,7 @@ Classify (book_id, category_id)  書籍與分類的 M:N 關聯表-->
 <?php
     session_start();
     include("connmysql.php");
+    include("csrf.php");
 
     // 取得排序依據與方式（預設用 book_id 升冪）
     $sort_by = isset($_GET['sort_by']) ? $_GET['sort_by'] : 'book_id';
@@ -197,7 +198,11 @@ Classify (book_id, category_id)  書籍與分類的 M:N 關聯表-->
                         <?php if (isset($_SESSION['admin_id'])): ?>
                         <td>
                             <a href="add/add_book.php?book_id=<?php echo $book_id; ?>" class="btn btn-sm btn-warning">修改</a>
-                            <a href="add/delete_book.php?book_id=<?php echo $book_id; ?>" class="btn btn-sm btn-danger" onclick="return confirm('確定要刪除這本書嗎？')">刪除</a>
+                            <form method="post" action="add/delete_book.php" class="d-inline" onsubmit="return confirm('確定要刪除這本書嗎？')">
+                                <?php echo csrf_field(); ?>
+                                <input type="hidden" name="book_id" value="<?php echo $book_id; ?>">
+                                <button type="submit" class="btn btn-sm btn-danger">刪除</button>
+                            </form>
                         </td>
                         <?php endif; ?>
                     </tr>

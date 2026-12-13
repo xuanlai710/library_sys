@@ -1,6 +1,7 @@
 <?php
 session_start();
 include("connmysql.php");
+include("csrf.php");
 
 // 取得排序依據與方式（預設用 category_id 升冪）
 $sort_by = isset($_GET['sort_by']) ? $_GET['sort_by'] : 'category_id';
@@ -125,7 +126,11 @@ $total_pages = ceil($total_records / $records_per_page);
                     <?php if(isset($_SESSION['admin_id'])): ?>
                     <td>
                         <a href="add/add_category.php?category_id=<?= $row['category_id'] ?>" class="btn btn-sm btn-warning">修改</a>
-                        <a href="add/delete_category.php?category_id=<?= $row['category_id'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('確定要刪除這個分類嗎？')">刪除</a>
+                        <form method="post" action="add/delete_category.php" class="d-inline" onsubmit="return confirm('確定要刪除這個分類嗎？')">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="category_id" value="<?= $row['category_id'] ?>">
+                            <button type="submit" class="btn btn-sm btn-danger">刪除</button>
+                        </form>
                     </td>
                     <?php endif; ?>
                 </tr>

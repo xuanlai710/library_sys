@@ -6,9 +6,11 @@ if (!isset($_SESSION['admin_id'])) {
 }
 
 include("../connmysql.php");
+include("../csrf.php");
+csrf_verify();
 
-if (isset($_GET['category_id'])) {
-    $category_id = intval($_GET['category_id']);
+if (isset($_POST['category_id'])) {
+    $category_id = intval($_POST['category_id']);
 
     // 檢查是否仍有書籍屬於該分類
     $stmt = $db_link->prepare("SELECT COUNT(*) FROM Classify WHERE category_id = ?");

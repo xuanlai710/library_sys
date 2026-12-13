@@ -6,9 +6,11 @@ if (!isset($_SESSION['admin_id'])) {
 }
 
 include("../connmysql.php");
+include("../csrf.php");
+csrf_verify();
 
-if (isset($_GET['author_id'])) {
-    $author_id = intval($_GET['author_id']);
+if (isset($_POST['author_id'])) {
+    $author_id = intval($_POST['author_id']);
     // 檢查是否仍有書籍與該作者關聯
     $check = $db_link->query("SELECT * FROM Writes WHERE author_id = $author_id");
     if ($check->num_rows > 0) {

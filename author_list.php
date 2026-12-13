@@ -1,6 +1,7 @@
 <?php
 session_start();
 include("connmysql.php");
+include("csrf.php");
 
 // 排序參數
 $sort_by = isset($_GET['sort_by']) ? $_GET['sort_by'] : 'author_id';
@@ -137,7 +138,11 @@ $total_pages = ceil($total_records / $records_per_page);
                         <?php if(isset($_SESSION['admin_id'])): ?>
                         <td>
                             <a href="add/add_author.php?author_id=<?= $row['author_id'] ?>" class="btn btn-sm btn-warning">修改</a>
-                            <a href="add/delete_author.php?author_id=<?= $row['author_id'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('確定要刪除該作者嗎？')">刪除</a>
+                            <form method="post" action="add/delete_author.php" class="d-inline" onsubmit="return confirm('確定要刪除該作者嗎？')">
+                                <?= csrf_field() ?>
+                                <input type="hidden" name="author_id" value="<?= $row['author_id'] ?>">
+                                <button type="submit" class="btn btn-sm btn-danger">刪除</button>
+                            </form>
                         </td>
                         <?php endif; ?>
                     </tr>

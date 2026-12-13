@@ -6,6 +6,7 @@ if (!isset($_SESSION['admin_id'])) {
 }
 
 include("../connmysql.php");
+include("../csrf.php");
 
 $is_edit = false;
 $author_id = '';
@@ -31,6 +32,7 @@ if (isset($_GET['author_id'])) {
 
 // 處理表單送出
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    csrf_verify();
     $author_id = isset($_POST['author_id']) ? intval($_POST['author_id']) : 0;
     $author_name = trim($_POST['author_name']);
     $sex = $_POST['sex'];
@@ -99,6 +101,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <?php endif; ?>
 
     <form method="post" class="mx-auto" style="max-width:500px;">
+        <?= csrf_field() ?>
         <div class="mb-3">
             <label class="form-label">作者編號</label>
             <input type="number" id="author_id" name="author_id" class="form-control" required value="<?php echo htmlspecialchars($author_id); ?>" <?php echo $is_edit ? 'readonly' : ''; ?>>
