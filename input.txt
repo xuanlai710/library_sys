@@ -3,7 +3,7 @@ include("connmysql.php");  // 連接資料庫
 
 // 假設要新增的管理員帳號資料
 $username = "admin";
-$password = "admin123";  // 明文密碼
+$password = "123456";  // 明文密碼（與 library.sql 預設帳號一致）
 
 // 使用 password_hash 加密密碼
 $hashed_password = password_hash($password, PASSWORD_DEFAULT);

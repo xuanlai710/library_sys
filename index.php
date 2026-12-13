@@ -167,7 +167,7 @@ Classify (book_id, category_id)  書籍與分類的 M:N 關聯表-->
                         $author_links = [];
                         while ($author_row = $author_result->fetch_assoc()) {
                             $aid = $author_row["author_id"];
-                            $aname = $author_row["author_name"];
+                            $aname = htmlspecialchars($author_row["author_name"]);
                             $author_links[] = "<a href='book/book_author.php?author_id=$aid'>$aname</a>";
                         }
                         $author_list = implode("<br>", $author_links);
@@ -182,17 +182,17 @@ Classify (book_id, category_id)  書籍與分類的 M:N 關聯表-->
                         $category_links = [];
                         while ($category_row = $category_result->fetch_assoc()) {
                             $cid = $category_row["category_id"];
-                            $cname = $category_row["category_name"];
+                            $cname = htmlspecialchars($category_row["category_name"]);
                             $category_links[] = "<a href='book/book_category.php?category_id=$cid'>$cname</a>";
                         }
                         $category_list = implode(", ", $category_links);
                     ?>
                     <tr>
                         <td><?php echo $book_id; ?></td>
-                        <td><?php echo $title; ?></td>
+                        <td><?php echo htmlspecialchars($title); ?></td>
                         <td><?php echo $author_list; ?></td>
                         <td><?php echo $publish_date; ?></td>
-                        <td><a href='book/book_publisher.php?publisher_id=<?php echo $publisher_id; ?>'><?php echo $publisher_name; ?></a></td>
+                        <td><a href='book/book_publisher.php?publisher_id=<?php echo $publisher_id; ?>'><?php echo htmlspecialchars($publisher_name); ?></a></td>
                         <td><?php echo $category_list; ?></td>
                         <?php if (isset($_SESSION['admin_id'])): ?>
                         <td>

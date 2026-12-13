@@ -139,7 +139,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         $result = $db_link->query("SELECT publisher_id, publisher_name FROM Publisher");
                         while ($row = $result->fetch_assoc()) {
                             $selected = ($publisher_id == $row['publisher_id']) ? 'selected' : '';
-                            echo "<option value='{$row['publisher_id']}' $selected>{$row['publisher_name']}</option>";
+                            echo "<option value='{$row['publisher_id']}' $selected>" . htmlspecialchars($row['publisher_name']) . "</option>";
                         }
                         ?>
                     </select>
@@ -152,7 +152,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         $result = $db_link->query("SELECT author_id, author_name FROM Author");
                         while ($row = $result->fetch_assoc()) {
                             $aid = $row['author_id'];
-                            $aname = $row['author_name'];
+                            $aname = htmlspecialchars($row['author_name']);
                             $selected = in_array($aid, $selected_authors) ? 'selected' : '';
                             echo "<option value='$aid' $selected>$aname</option>";
                         }
@@ -167,7 +167,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         $result = $db_link->query("SELECT category_id, category_name FROM Category");
                         while ($row = $result->fetch_assoc()) {
                             $cid = $row['category_id'];
-                            $cname = $row['category_name'];
+                            $cname = htmlspecialchars($row['category_name']);
                             $selected = in_array($cid, $selected_categories) ? 'selected' : '';
                             echo "<option value='$cid' $selected>$cname</option>";
                         }

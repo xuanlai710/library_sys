@@ -74,6 +74,20 @@ CREATE TABLE IF NOT EXISTS Classify (
     FOREIGN KEY (category_id) REFERENCES Category(category_id),
     FOREIGN KEY (book_id) REFERENCES Book(book_id)
 )ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+-- --------------------------------------------------------
+
+--
+-- 資料表格式： `Admin`（管理員帳號，密碼以 password_hash 儲存）
+--
+CREATE TABLE IF NOT EXISTS Admin (
+    admin_id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) collate utf8_unicode_ci NOT NULL UNIQUE,
+    password VARCHAR(255) collate utf8_unicode_ci NOT NULL
+)ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+
+-- 預設管理員帳號：admin / 123456（上線前請務必修改）
+INSERT INTO Admin (username, password) VALUES
+('admin', '$2y$10$OG4QhtF2If.wOzyADXC4jutb5O2FqplVZ3ztaClXZ.2fMu66YY7De');
 
 
 

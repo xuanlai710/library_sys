@@ -130,7 +130,7 @@ $total_pages = ceil($total_records / $records_per_page);
                         <td><?= $row['sex'] ?></td>
                         <td><?= $row['birthdate'] ?></td>
                         <td><?= htmlspecialchars($row['mail']) ?></td>
-                        <td><?= $row['publisher_name'] ?? '—' ?></td>
+                        <td><?= htmlspecialchars($row['publisher_name'] ?? '—') ?></td>
                         <td>
                             <a class="btn btn-sm btn-success" href="book/book_author.php?author_id=<?= $row['author_id'] ?>">查看作品</a>
                         </td>
