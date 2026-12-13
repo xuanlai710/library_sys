@@ -31,7 +31,7 @@
     if (!in_array($order, $allowed_order)) $order = 'ASC';
 
     //查詢所用
-    $keyword = isset($_GET['keyword']) ? trim($_GET['keyword']) : '';
+    $keyword = trim((string)filter_input(INPUT_GET, 'keyword'));
     $search_condition = '';
     if ($keyword !== '') {
         $safe_keyword = $db_link->real_escape_string($keyword);
@@ -82,7 +82,7 @@
         <form method="get" class="row g-2 mb-3 justify-content-center">
             <div class="col-auto">
                 <input type="text" name="keyword" class="form-control" placeholder="輸入書名搜尋"
-                    value="<?php echo isset($_GET['keyword']) ? htmlspecialchars($_GET['keyword']) : ''; ?>">
+                    value="<?php echo htmlspecialchars($keyword); ?>">
             </div>
             <input type="hidden" name="sort_by" value="<?php echo $sort_by; ?>">
             <input type="hidden" name="order" value="<?php echo $order; ?>">

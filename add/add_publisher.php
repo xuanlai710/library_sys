@@ -34,15 +34,18 @@ if (isset($_GET['publisher_id'])) {
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     csrf_verify();
     $publisher_id = isset($_POST['publisher_id']) ? intval($_POST['publisher_id']) : 0;
-    $publisher_name = trim($_POST['publisher_name']);
-    $address = trim($_POST['address']);
-    $phone = trim($_POST['phone']);
-    $email = trim($_POST['email']);
+    // filter_input：欄位不存在或被竄改成陣列時回傳 null/false，轉成字串後就是空字串，不會出現 PHP 警告
+    $publisher_name = trim((string)filter_input(INPUT_POST, 'publisher_name'));
+    $address = trim((string)filter_input(INPUT_POST, 'address'));
+    $phone = trim((string)filter_input(INPUT_POST, 'phone'));
+    $email = trim((string)filter_input(INPUT_POST, 'email'));
 
     if ($publisher_id <= 0) {
         $error = "出版社編號為必填且須大於0";
     } elseif ($publisher_name === '') {
         $error = "出版社名稱為必填";
+    } elseif ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $error = "Email 格式不正確";
     } else {
         if ($is_edit) {
             // 修改

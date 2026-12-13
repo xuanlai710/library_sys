@@ -43,10 +43,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     csrf_verify();
     // 修改模式以網址上的 book_id 為準；新增模式取表單輸入的 book_id
     if (!$is_edit) {
-        $book_id = isset($_POST['book_id']) ? trim($_POST['book_id']) : '';
+        $book_id = trim((string)filter_input(INPUT_POST, 'book_id'));
     }
-    $title = isset($_POST['title']) ? trim($_POST['title']) : '';
-    $publish_date = isset($_POST['publish_date']) ? trim($_POST['publish_date']) : '';
+    $title = trim((string)filter_input(INPUT_POST, 'title'));
+    $publish_date = trim((string)filter_input(INPUT_POST, 'publish_date'));
     $publisher_id = isset($_POST['publisher_id']) ? intval($_POST['publisher_id']) : 0;
     $author_ids = isset($_POST['authors']) ? array_unique(array_map('intval', (array)$_POST['authors'])) : [];
     $category_ids = isset($_POST['categories']) ? array_unique(array_map('intval', (array)$_POST['categories'])) : [];

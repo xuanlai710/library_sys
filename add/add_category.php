@@ -33,9 +33,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     csrf_verify();
     // 修改模式下分類代號不可變更（與作者、出版社一致），以網址上的代號為準
     if (!$isEdit) {
-        $category_id = trim($_POST["category_id"]);
+        $category_id = trim((string)filter_input(INPUT_POST, 'category_id'));
     }
-    $category_name = trim($_POST["category_name"]);
+    $category_name = trim((string)filter_input(INPUT_POST, 'category_name'));
 
     if ($category_id === '' || $category_name === '') {
         $error = "分類代號與名稱皆不可空白！";
