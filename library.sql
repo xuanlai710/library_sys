@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS Publisher (
 CREATE TABLE IF NOT EXISTS Author (
     author_id INT PRIMARY KEY,
     author_name VARCHAR(100) collate utf8_unicode_ci NOT NULL,
-    sex enum('F','M') collate utf8_unicode_ci NOT NULL default 'F',
+    sex enum('F','M','O') collate utf8_unicode_ci NOT NULL default 'F',
     birthdate DATE NOT NULL,
     mail VARCHAR(100) collate utf8_unicode_ci NOT NULL,
     publisher_id INT ,

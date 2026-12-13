@@ -57,8 +57,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $error = "作者編號為必填且須大於0";
     } elseif ($author_name === '') {
         $error = "作者名稱為必填";
-    } elseif ($sex === '') {
-        $error = "性別為必填";
+    } elseif (!in_array($sex, ['M', 'F', 'O'], true)) {
+        $error = "請選擇性別";
     } elseif ($publisher_id <= 0) {
         $error = "請選擇簽約出版社";
     } else {

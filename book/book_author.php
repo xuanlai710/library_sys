@@ -1,12 +1,18 @@
 <?php
 include("../connmysql.php");
 
+// 檢查是否有傳入 author_id
+if (!isset($_GET['author_id'])) {
+    echo "未指定作者";
+    exit;
+}
+
 $author_id = intval($_GET['author_id']);
 
-// 查詢作者名稱
+// 查詢作者名稱（查無此作者時顯示「未知作者」，與出版社、分類頁一致）
 $author_name_sql = "SELECT author_name FROM Author WHERE author_id = $author_id";
 $name_result = $db_link->query($author_name_sql);
-$author_name = $name_result->fetch_assoc()['author_name'];
+$author_name = ($name_result && $name_result->num_rows > 0) ? $name_result->fetch_assoc()['author_name'] : "未知作者";
 
 // 搜尋關鍵字
 $keyword = isset($_GET['keyword']) ? trim($_GET['keyword']) : '';
